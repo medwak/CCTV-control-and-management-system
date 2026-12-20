@@ -1,0 +1,9 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="csrf" content="{{ csrf }}"><title>{% block title %}CCTV{% endblock %}</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head><body>
+{% if user %}<nav><a class="brand" href="/">&#9679; CCTV</a><a href="/">Live</a><a href="/recordings">Recordings</a><a href="/events">Events</a>
+{% if RANK[user.role] >= 2 %}<a href="/admin/cameras">Cameras</a><a href="/admin/users">Users</a><a href="/admin/settings">Settings</a><a href="/admin/audit">Audit</a>{% endif %}
+<span class="sp"></span><span class="mut">{{ user.username }} ({{ user.role }})</span>
+<form method="post" action="/logout"><input type="hidden" name="csrf" value="{{ csrf }}"><button class="sec sm">Log out</button></form></nav>{% endif %}
+<main>{% for m in get_flashed_messages() %}<div class="flash">{{ m }}</div>{% endfor %}{% block body %}{% endblock %}</main>
+<script src="{{ url_for('static', filename='app.js') }}"></script></body></html>

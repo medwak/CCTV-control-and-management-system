@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% block body %}
+<div class="row"><h1>Live view</h1><span class="sp"></span>
+<span class="mut">Disk free {{ disk.free|size }} of {{ disk.total|size }}</span>
+{% if open_ev %}<a class="badge motion" href="/events?open=1">{{ open_ev }} unacknowledged</a>{% endif %}</div>
+<div class="grid" id="grid">
+{% for c in cams %}<div class="card"><div class="hd"><a href="/camera/{{ c.id }}"><span data-dot="{{ c.id }}" class="dot {{ 'on' if c.status.online else '' }}"></span>{{ c.name }}</a>
+<span class="mut">{{ c.location }}</span></div>
+{% if c.enabled %}<img src="/stream/{{ c.id }}" alt="{{ c.name }}" loading="lazy">{% else %}<div class="pad mut">Disabled</div>{% endif %}</div>
+{% else %}<div class="card pad">No cameras yet. {% if user.role == 'admin' %}<a href="/admin/cameras">Add one</a>.{% endif %}</div>{% endfor %}</div>{% endblock %}

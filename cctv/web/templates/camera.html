@@ -1,0 +1,19 @@
+{% extends "base.html" %}{% block title %}{{ cam.name }}{% endblock %}{% block body %}
+<h1>{{ cam.name }} <span class="mut">{{ cam.location }}</span></h1>
+<div class="live"><div class="card"><img src="/stream/{{ cam.id }}" alt="live"></div>
+<div><div class="card pad"><h2>Status</h2>
+<p><span class="dot {{ 'on' if cam.status.online else '' }}"></span>{{ 'Online' if cam.status.online else 'Offline' }}
+ &middot; {{ cam.status.fps }} fps &middot; recording: {{ cam.record_mode }}</p>
+<a class="btn" href="/snapshot/{{ cam.id }}.jpg" download="snapshot.jpg">Save snapshot</a>
+<a class="btn sec" href="/recordings?camera={{ cam.id }}">Recordings</a></div>
+{% if RANK[user.role] >= 1 %}<div class="card pad"><h2>PTZ</h2>
+{% if cam.status.ptz %}<div id="ptz" data-cam="{{ cam.id }}"><div class="ptz">
+<button data-move="-0.6,0.6,0">&#8598;</button><button data-move="0,0.6,0">&#8593;</button><button data-move="0.6,0.6,0">&#8599;</button>
+<button data-move="-0.6,0,0">&#8592;</button><button class="sec" data-move="0,0,0">&#9679;</button><button data-move="0.6,0,0">&#8594;</button>
+<button data-move="-0.6,-0.6,0">&#8601;</button><button data-move="0,-0.6,0">&#8595;</button><button data-move="0.6,-0.6,0">&#8600;</button></div>
+<div class="row"><button data-move="0,0,0.6">Zoom +</button><button data-move="0,0,-0.6">Zoom &minus;</button></div><br>
+<div class="row">Preset <input id="preset" type="number" min="1" max="255" value="1" size="3">
+<button class="sec" id="goto">Go</button><button class="sec" id="setp">Save here</button></div>
+<p class="mut" id="ptzmsg"></p></div>{% else %}<p class="mut">This camera has no PTZ support.</p>{% endif %}</div>{% endif %}
+<div class="card pad"><h2>Recent events</h2>{% for e in events %}<div><span class="badge {{ e.kind }}">{{ e.kind }}</span> {{ e.ts|ts }}</div>
+{% else %}<p class="mut">None</p>{% endfor %}</div></div></div>{% endblock %}

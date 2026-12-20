@@ -1,0 +1,14 @@
+{% extends "base.html" %}{% block body %}<h1>Recordings</h1>
+<form class="row" method="get"><select name="camera"><option value="">All cameras</option>
+{% for c in cams %}<option value="{{ c.id }}" {{ 'selected' if sel == c.id }}>{{ c.name }}</option>{% endfor %}</select>
+<input type="date" name="date" value="{{ day }}"><button>Filter</button>
+<span class="mut">Disk free {{ disk.free|size }}</span></form><br>
+<div class="card"><table><tr><th>Camera</th><th>Started</th><th>Ended</th><th>Trigger</th><th>Size</th><th></th></tr>
+{% for r in rows %}<tr><td>{{ r.cam }}</td><td>{{ r.started|ts }}</td><td>{{ r.ended|ts }}</td><td>{{ r.trigger }}</td><td>{{ r.size|size }}</td>
+<td class="row">{% if r.ended %}<a class="btn sm" href="/recordings/{{ r.id }}/file?dl=0" target="_blank">Play</a>
+<a class="btn sm sec" href="/recordings/{{ r.id }}/file?dl=1">Download</a>{% else %}<span class="badge motion">recording</span>{% endif %}
+{% if RANK[user.role] >= 1 %}<form class="inline" method="post" action="/recordings/{{ r.id }}/lock"><input type="hidden" name="csrf" value="{{ csrf }}">
+<button class="sec sm">{{ 'Unlock' if r.locked else 'Lock' }}</button></form>{% endif %}
+{% if user.role == 'admin' and r.ended %}<form class="inline" method="post" action="/recordings/{{ r.id }}/delete"><input type="hidden" name="csrf" value="{{ csrf }}">
+<button class="bad sm">Delete</button></form>{% endif %}</td></tr>
+{% else %}<tr><td colspan="6" class="mut">No recordings.</td></tr>{% endfor %}</table></div>{% endblock %}

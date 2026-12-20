@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% block body %}<div class="row"><h1>Events</h1><span class="sp"></span>
+<a href="/events">All</a><a href="/events?open=1">Unacknowledged</a><a href="/events?kind=motion">Motion</a><a href="/events?kind=offline">Offline</a>
+{% if RANK[user.role] >= 1 %}<form class="inline" method="post" action="/events/ack-all"><input type="hidden" name="csrf" value="{{ csrf }}"><button class="sec sm">Acknowledge all</button></form>{% endif %}</div>
+<div class="card"><table><tr><th>Time</th><th>Camera</th><th>Type</th><th>Detail</th><th>Snapshot</th><th>Ack</th></tr>
+{% for e in rows %}<tr><td>{{ e.ts|ts }}</td><td>{{ e.cam }}</td><td><span class="badge {{ e.kind }}">{{ e.kind }}</span></td><td>{{ e.detail }}</td>
+<td>{% if e.snapshot %}<a href="/snapshots/{{ e.snapshot }}" target="_blank">view</a>{% endif %}</td>
+<td>{% if e.ack_ts %}{{ e.ack_by }}{% elif RANK[user.role] >= 1 %}<form class="inline" method="post" action="/events/{{ e.id }}/ack"><input type="hidden" name="csrf" value="{{ csrf }}"><button class="sec sm">Ack</button></form>{% endif %}</td></tr>
+{% else %}<tr><td colspan="6" class="mut">No events.</td></tr>{% endfor %}</table></div>{% endblock %}

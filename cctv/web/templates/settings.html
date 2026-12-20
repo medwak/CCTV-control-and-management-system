@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% block body %}<h1>Alert settings</h1><div class="card pad"><form method="post"><input type="hidden" name="csrf" value="{{ csrf }}">
+<p class="mut">Events are POSTed as JSON to this webhook (works with Slack-compatible, Teams, Zapier, n8n, your own service).</p>
+<label>Webhook URL<br><input name="webhook_url" size="60" value="{{ url }}"></label><br><br>
+{% for k in ('motion','offline','online') %}<label><input type="checkbox" name="{{ k }}" {{ 'checked' if k in kinds }}> {{ k }}</label> {% endfor %}<br><br><button>Save</button></form></div>{% endblock %}

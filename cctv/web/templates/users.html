@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% block body %}<h1>Users</h1>
+<div class="card pad"><form method="post" class="row"><input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="action" value="create">
+<input name="username" placeholder="username" required><input name="password" type="password" placeholder="password (8+ chars)" required autocomplete="new-password">
+<select name="role">{% for r in roles %}<option>{{ r }}</option>{% endfor %}</select><button>Add user</button></form></div><br>
+<div class="card"><table><tr><th>User</th><th>Role</th><th>Active</th><th></th></tr>
+{% for u in users %}<tr><td>{{ u.username }}</td><td>{{ u.role }}</td><td>{{ 'yes' if u.active else 'no' }}</td><td class="row">
+<form class="inline row" method="post"><input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="id" value="{{ u.id }}">
+<input name="password" type="password" placeholder="new password" autocomplete="new-password"><button class="sec sm" name="action" value="reset">Reset</button>
+<button class="sec sm" name="action" value="toggle">{{ 'Disable' if u.active else 'Enable' }}</button><button class="bad sm" name="action" value="delete">Delete</button></form></td></tr>{% endfor %}</table></div>{% endblock %}
